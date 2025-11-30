@@ -2,6 +2,8 @@ import Foto1 from "../img/spiderman2.jpg";
 import Rate from "./Rate";
 function Card(props) {
   const {
+    selectedTab,
+    setSelecType,
     rate,
     setRate,
     setEditDescription,
@@ -18,9 +20,20 @@ function Card(props) {
     return card;
   }
 
+  const filterCards =
+    selectedTab === "All"
+      ? cards
+      : selectedTab === "Movies"
+      ? cards.filter((card) => card.type === "Movie")
+      : selectedTab === "Series"
+      ? cards.filter((card) => card.type === "Series")
+      : selectedTab === "Games"
+      ? cards.filter((card) => card.type === "Game")
+      : cards.filter((card) => card.type === "Anime/Manga");
+
   return (
     <>
-      {cards.map((card, cardIndex) => {
+      {filterCards.map((card, cardIndex) => {
         return (
           <div
             key={cardIndex}
@@ -45,6 +58,7 @@ function Card(props) {
                 setEditTitle(currCard.title);
                 setEditImgAdress(currCard.image);
                 setRate(currCard.rate);
+                setSelecType(currCard.type);
               }}
               className="cursor-pointer text-white bg-zinc-800 rounded-2xl w-20 p-0.5 mt-2"
             >

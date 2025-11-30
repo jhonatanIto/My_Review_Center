@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Rate from "./Rate";
 
 export default function EditModal(props) {
   const {
+    setModalState,
+    selecType,
+    setSelecType,
     handleSavedData,
     setRate,
     rate,
@@ -21,6 +24,7 @@ export default function EditModal(props) {
     editModal,
   } = props;
 
+  const [typeClass, setTypeClass] = useState("selecType");
   const [textBox, setTextBox] = useState(true);
   function enterTitle(e) {
     if (e.key === "Enter" && e.target.value !== "") {
@@ -37,6 +41,27 @@ export default function EditModal(props) {
   function enterDescription(e) {
     setEditDescription(e.target.value);
   }
+  function enterType(e) {
+    setSelecType(e.target.value);
+  }
+
+  useEffect(() => {
+    window.addEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", esc);
+    };
+  }, []);
+
+  function esc(e) {
+    if (e.key === "Escape") {
+      setEditState("none");
+      setEditModal("none");
+      setTextBox(true);
+      setTypeClass("selecType");
+      setModalState("none");
+      setRate(0);
+    }
+  }
 
   return (
     <div className="modalBody" style={{ display: editState }}>
@@ -48,6 +73,7 @@ export default function EditModal(props) {
               setEditModal("none");
               setTextBox(true);
               setRate(0);
+              setTypeClass("selecType");
             }}
             className="back cursor-pointer"
             src="src/img/arrow.png"
@@ -62,6 +88,19 @@ export default function EditModal(props) {
           className="modalInput"
           type="text"
         />
+        <select
+          value={selecType}
+          disabled={textBox}
+          onChange={enterType}
+          className={typeClass}
+          name="type"
+        >
+          <option value="Movie">Movie</option>
+          <option value="Series">Series</option>
+          <option value="Anime/Manga">Anime/Manga</option>
+          <option value="Game">Game</option>
+        </select>
+
         <div className="modalContentBox">
           <div className="flex flex-col justify-center items-center">
             <Rate
@@ -92,49 +131,53 @@ export default function EditModal(props) {
           </div>
         </div>
 
-        <div
-          className="modalSave"
-          onClick={() => {
-            if (editModal === "none") {
-              setEditModal("flex");
-              setTextBox(false);
-            } else {
-              setEditModal("none");
-              setTextBox(true);
-
-              setCards((prev) => {
-                const newCards = prev.map((c) =>
-                  c.id === currentCard
-                    ? {
-                        ...c,
-                        title: editTitle,
-                        image: editImgAdress,
-                        description: editDescription,
-                        rate: rate,
-                      }
-                    : c
-                );
-                handleSavedData(newCards);
-                return newCards;
-              });
+        <div className="modalSaveBox">
+          <div
+            className="modalSave"
+            onClick={() => {
+              if (editModal === "none") {
+                setEditModal("flex");
+                setTextBox(false);
+                setTypeClass("selecTypeEdit");
+              } else {
+                setEditModal("none");
+                setTextBox(true);
+                setTypeClass("selecType");
+                setCards((prev) => {
+                  const newCards = prev.map((c) =>
+                    c.id === currentCard
+                      ? {
+                          ...c,
+                          title: editTitle,
+                          image: editImgAdress,
+                          description: editDescription,
+                          rate: rate,
+                          type: selecType,
+                        }
+                      : c
+                  );
+                  handleSavedData(newCards);
+                  return newCards;
+                });
+                setEditState("none");
+              }
+            }}
+          >
+            {editModal === "flex" ? "save" : "Edit"}
+          </div>
+          <div
+            onClick={() => {
+              const newCards = cards.filter((card) => card.id !== currentCard);
+              setCards(newCards);
+              handleSavedData(newCards);
               setEditState("none");
-            }
-          }}
-        >
-          {editModal === "flex" ? "save" : "Edit"}
-        </div>
-        <div
-          onClick={() => {
-            const newCards = cards.filter((card) => card.id !== currentCard);
-            setCards(newCards);
-            handleSavedData(newCards);
-            setEditState("none");
-            setRate(0);
-          }}
-          style={{ display: editModal }}
-          className="delButt   "
-        >
-          delete
+              setRate(0);
+            }}
+            style={{ display: editModal }}
+            className="delButt   "
+          >
+            delete
+          </div>
         </div>
       </div>
     </div>

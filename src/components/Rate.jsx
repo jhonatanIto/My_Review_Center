@@ -9,14 +9,14 @@ function Rate(props) {
   const { setRate } = props;
 
   return (
-    <div className="cursor-pointer mt-1.5 text-2xl  flex">
+    <div className=" mt-1.5 text-2xl  flex">
       {[...Array(5)].map((star, index) => {
         const currentRate = index + 1;
         return (
           <div key={currentRate}>
             <label>
               <input
-                className="hidden"
+                className="hidden "
                 type="radio"
                 name={currentRate}
                 value={currentRate}

@@ -23,6 +23,9 @@ function App() {
   const [editDescription, setEditDescription] = useState("");
   const [editModal, setEditModal] = useState("none");
   const [cards, setCards] = useState([]);
+  const [selecType, setSelecType] = useState("Movie");
+
+  const [selectedTab, setSelectedTab] = useState("All");
 
   useEffect(() => {
     let saved = localStorage.getItem("reviewCards");
@@ -44,8 +47,10 @@ function App() {
 
   return (
     <>
-      <Header cards={cards} />
+      <Header setSelectedTab={setSelectedTab} cards={cards} />
       <Body
+        selectedTab={selectedTab}
+        setSelecType={setSelecType}
         rate={rate}
         setRate={setRate}
         setEditDescription={setEditDescription}
@@ -65,6 +70,8 @@ function App() {
         setEditImgAdress={setEditImgAdress}
       />
       <Modal
+        setSelecType={setSelecType}
+        selecType={selecType}
         handleSavedData={handleSavedData}
         setRate={setRate}
         rate={rate}
@@ -83,6 +90,9 @@ function App() {
         modalState={modalState}
       />
       <EditModal
+        setModalState={setModalState}
+        setSelecType={setSelecType}
+        selecType={selecType}
         handleSavedData={handleSavedData}
         setRate={setRate}
         rate={rate}

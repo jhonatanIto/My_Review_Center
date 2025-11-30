@@ -1,12 +1,14 @@
 import Tabs from "./Tabs";
 
 function Header(props) {
-  const { cards } = props;
+  const { cards, setSelectedTab } = props;
 
   return (
-    <div className="justify-center text-sky-50 text-4xl flex p-9 bg-zinc-800">
-      <h1>My Review Center</h1>
-      <Tabs cards={cards} />
+    <div>
+      <h1 className="justify-center text-sky-50 text-4xl flex p-9 bg-zinc-800">
+        My Review Center
+      </h1>
+      <Tabs setSelectedTab={setSelectedTab} cards={cards} />
     </div>
   );
 }

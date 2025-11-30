@@ -2,6 +2,8 @@ import Card from "./Card";
 
 function Body(props) {
   const {
+    selectedTab,
+    setSelecType,
     rate,
     setRate,
     setEditModal,
